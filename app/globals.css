@@ -55,7 +55,7 @@
 .cena { position: relative; }
 .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
-/* ---------- Abertura: as fatias são movidas por components/Abertura.tsx ---------- */
+/* ---------- Abertura: movida por components/Abertura.tsx; as fatias são de lib/fatias3d.ts ---------- */
 .abertura { height: 290vh; background: var(--color-tomate); color: var(--color-farinha); }
 .abertura .marca {
   position: absolute; z-index: 20; top: clamp(76px, 10.5svh, 104px); left: 0; right: 0;
@@ -65,9 +65,9 @@
 .abertura .marca .letra { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; vertical-align: top; }
 .abertura .marca .letra > span { display: inline-block; animation: letra 0.7s var(--ease-saida) calc(0.1s + var(--i) * 0.045s) both; }
 @keyframes letra { from { transform: translateY(108%) rotate(8deg); } }
-.abertura .roda { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; }
+.abertura .roda { position: absolute; z-index: 40; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .abertura .roda.pronta { opacity: 1; }
-.abertura .fatia { position: absolute; max-width: none; will-change: transform; user-select: none; pointer-events: none; }
+.abertura .plana { position: absolute; z-index: 40; left: 50%; top: 50%; max-width: none; pointer-events: none; }
 .abertura .chao { position: absolute; z-index: 21; border-radius: 50%; background: #4d0400; filter: blur(38px); opacity: 0; will-change: transform, opacity; }
 .abertura .farinha { position: absolute; z-index: 41; left: 50%; top: 50%; width: max(120vw, 1200px); max-width: none; opacity: 0; pointer-events: none; will-change: transform, opacity; }
 .abertura .salto { position: absolute; z-index: 45; left: 50%; top: 50%; opacity: 0; will-change: transform; pointer-events: none; user-select: none; }

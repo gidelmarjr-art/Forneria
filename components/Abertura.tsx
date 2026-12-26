@@ -2,22 +2,15 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { lim, misto, mola, saida, suave, trecho, useCena, type Quadro } from '@/lib/cena';
+import type { Fatias } from '@/lib/fatias3d';
 import { Situacao } from './Situacao';
 
-/** Uma fatia de cada sabor: é a pizza que se monta na abertura. */
-const FATIAS = ['margherita', 'calabresa', 'quatro-queijos', 'portuguesa', 'parma', 'frango', 'margherita', 'calabresa'];
-const N = FATIAS.length;
+/** Fatias da pizza, iguais às de lib/fatias3d.ts, que só é baixado no navegador. */
+const N = 8;
 const PASSO = 360 / N;
 const RAD = Math.PI / 180;
-/** Do centro da pizza ao meio da fatia, em diâmetros. */
+/** Do centro da pizza ao ponto em que a fatia gira, em diâmetros. */
 const MEIO = 0.3;
-
-/** Recorte da fatia. Meio grau a mais de cada lado, para não abrir fresta com a pizza montada. */
-const recorte = (i: number) => {
-  const de = i * PASSO - 90 - 0.5, ate = (i + 1) * PASSO - 90 + 0.5;
-  const ponta = (g: number) => `${(50 + 62 * Math.cos(g * RAD)).toFixed(2)}% ${(50 + 62 * Math.sin(g * RAD)).toFixed(2)}%`;
-  return `polygon(50% 50%, ${ponta(de)}, ${ponta((de + ate) / 2)}, ${ponta(ate)})`;
-};
 const meioDe = (i: number) => (i + 0.5) * PASSO - 90;
 
 /* Entrada, em segundos: a marca sobe, as fatias giram em volta dela, tombam e viram a pizza. */
@@ -25,19 +18,21 @@ const SURGE = 0.45, JUNTA = 2.35, BATE = 3.15, FIM = 5.2;
 
 /** Ingredientes que saltam na batida. x e y em frações da tela, a partir do centro; tam em pixels. */
 const SALTOS = [
-  { id: 'manjericao', x: -0.39, y: -0.03, tam: 118, giro: -28, fundo: 1.5 },
-  { id: 'tomate', x: 0.385, y: 0.03, tam: 112, giro: 18, fundo: 1.2 },
+  { id: 'cebola', x: -0.39, y: -0.03, tam: 124, giro: -28, fundo: 1.5 },
+  { id: 'calabresa', x: 0.385, y: 0.03, tam: 116, giro: 18, fundo: 1.2 },
   { id: 'azeitona', x: -0.29, y: 0.13, tam: 58, giro: 30, fundo: 0.7 },
-  { id: 'manjericao', x: 0.315, y: 0.2, tam: 84, giro: 130, fundo: 0.9 },
-  { id: 'calabresa', x: 0.455, y: 0.24, tam: 96, giro: -20, fundo: 1.7 },
-  { id: 'cogumelo', x: -0.445, y: 0.115, tam: 92, giro: 22, fundo: 1.8 },
+  { id: 'azeitona', x: 0.315, y: 0.2, tam: 66, giro: 130, fundo: 0.9 },
+  { id: 'cebola', x: 0.455, y: 0.24, tam: 104, giro: -20, fundo: 1.7 },
+  { id: 'calabresa', x: -0.445, y: 0.115, tam: 96, giro: 22, fundo: 1.8 },
 ];
 
 let jaEntrou = false; // ao voltar do montador, a página abre com a pizza pronta
 
 export function Abertura() {
   const raiz = useRef<HTMLElement>(null);
-  const roda = useRef<HTMLDivElement>(null);
+  const tela = useRef<HTMLCanvasElement>(null);
+  const plana = useRef<HTMLImageElement>(null);
+  const fatias = useRef<Fatias | null>(null);
   const marca = useRef<HTMLHeadingElement>(null);
   const chao = useRef<HTMLDivElement>(null);
   const farinha = useRef<HTMLImageElement>(null);
@@ -48,18 +43,31 @@ export function Abertura() {
   const mouse = useRef({ x: 0, y: 0, px: 0, py: 0 });
 
   useEffect(() => {
-    const imgs = [...(roda.current?.querySelectorAll('img') ?? [])];
-    const e = tempo.current;
+    const e = tempo.current, c = tela.current!;
     let vivo = true;
     if (jaEntrou || scrollY > innerHeight * 0.2 || location.hash.length > 1) e.te = FIM;
-    void Promise.race([
-      Promise.all([...imgs.map((im) => im.decode().catch(() => undefined)), document.fonts.ready]),
-      new Promise((r) => setTimeout(r, 3500)),
-    ]).then(() => {
+    /** Sem 3D, a pizza inteira entra em foto. */
+    const semTresD = () => {
       if (!vivo) return;
+      fatias.current = null;
+      c.hidden = true;
+      plana.current!.hidden = false;
       e.solto = true;
-      roda.current?.classList.add('pronta');
-    });
+      c.classList.add('pronta');
+    };
+    c.addEventListener('webglcontextlost', semTresD);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) semTresD();
+    else {
+      const demora = setTimeout(semTresD, 9000);
+      void Promise.all([import('@/lib/fatias3d').then((m) => m.criarFatias(c, () => vivo)), document.fonts.ready]).then(([f]) => {
+        clearTimeout(demora);
+        if (!f) return;
+        if (!vivo || c.hidden) { f.fechar(); return; }
+        fatias.current = f;
+        e.solto = true;
+        c.classList.add('pronta');
+      }).catch(() => { clearTimeout(demora); semTresD(); });
+    }
     const mexe = (ev: PointerEvent) => { mouse.current.x = (ev.clientX / innerWidth) * 2 - 1; mouse.current.y = (ev.clientY / innerHeight) * 2 - 1; };
     // quem já quer navegar não espera: rolar, tocar ou teclar adianta a montagem
     const pular = () => { if (e.solto && e.te < JUNTA) e.te = JUNTA; };
@@ -71,6 +79,9 @@ export function Abertura() {
     addEventListener('keydown', pular);
     return () => {
       vivo = false;
+      c.removeEventListener('webglcontextlost', semTresD);
+      fatias.current?.fechar();
+      fatias.current = null;
       removeEventListener('pointermove', mexe);
       removeEventListener('wheel', pular);
       removeEventListener('touchmove', pular);
@@ -81,7 +92,7 @@ export function Abertura() {
 
   useCena(raiz, ({ p, t, dt, L, A, celular }: Quadro) => {
     const e = tempo.current;
-    if (dt === 0 && t === 0) { e.te = FIM; roda.current?.classList.add('pronta'); } // movimento reduzido
+    if (dt === 0 && t === 0) e.te = FIM; // movimento reduzido
     if (e.solto && e.te < FIM) e.te += Math.min(dt, 34) / 1000; // um engasgo atrasa a entrada, mas não a corta
     if (e.te >= FIM) jaEntrou = true;
     const te = e.te;
@@ -105,38 +116,50 @@ export function Abertura() {
     const junta = trecho(te, JUNTA, BATE);
     const batida = Math.sin(Math.PI * trecho(te, BATE, BATE + 0.26));
     const giroRoda = 250 * saida(trecho(te, SURGE, JUNTA + 0.5)) + te * 42 + junta * junta * 120;
-    const Rx = (celular ? 0.4 : 0.36) * L, Ry = (celular ? 0.17 : 0.215) * A;
-    const s0 = ((celular ? 0.19 : 0.29) * A) / (D * 0.5);
+    const Rx = (celular ? 0.385 : 0.375) * L, Ry = (celular ? 0.2 : 0.24) * A;
+    const s0 = (celular ? 0.19 : 0.35) * A * 2; // diâmetro da pizza de onde sai a fatia que está na frente da roda
 
-    const lista = roda.current!.children;
-    for (let i = 0; i < N; i++) {
-      const el = lista[i] as HTMLElement;
-      const surge = mola(trecho(te, SURGE + i * 0.085, SURGE + i * 0.085 + 0.7));
+    const f3 = fatias.current;
+    f3?.medir(L, A);
+    for (let i = 0; f3 && i < N; i++) {
+      const nasce = trecho(te, SURGE + i * 0.085, SURGE + i * 0.085 + 0.8);
+      const surge = mola(nasce);
       const c = lim((junta - i * 0.018) / (1 - N * 0.018));
       const cai = c * c * c * (c * (c * 6 - 15) + 10); // parte e chega macia
+      const arco = Math.sin(Math.PI * c);
       const fi = (i * PASSO + giroRoda) * RAD;
       const frente = (Math.cos(fi) + 1) / 2;
-      const meio = meioDe(i);
+      const fim = meioDe(i) + gira;
+      const ar = 1 - cai;
 
-      const raioRoda = surge * (1 + Math.sin(Math.PI * c) * 0.16); // toma impulso para fora antes de fechar
-      const cx = misto(Math.sin(fi) * Rx * raioRoda, Math.cos((meio + gira) * RAD) * (MEIO * S + abre * 0.055) * D, cai);
-      const cy = misto(Math.cos(fi) * Ry * raioRoda - Math.sin(Math.PI * c) * A * 0.05, H + Math.sin((meio + gira) * RAD) * (MEIO * S + abre * 0.055) * D, cai);
-      const esc = misto(s0 * (0.5 + 0.5 * frente) * Math.max(0, surge), S * (1 + batida * 0.035), cai);
-      // na roda a fatia fica em pé, com a borda para cima; ao cair, gira até o seu lugar
-      const pe = -90 - meio + Math.sin(fi) * 10;
-      const volta = ((gira - pe) % 360 + 540) % 360 - 180;
-      const giro = pe + volta * cai;
-      const vira = Math.sin(fi) * 58 * (1 - cai);
-      const x = cx - Math.cos((meio + giro) * RAD) * MEIO * D * esc;
-      const y = cy - Math.sin((meio + giro) * RAD) * MEIO * D * esc;
-      if (el.dataset.d !== String(Math.round(D))) {
-        el.dataset.d = String(Math.round(D));
-        el.style.width = el.style.height = `${D}px`;
-        el.style.left = el.style.top = `${-D / 2}px`;
-      }
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1100px) rotateY(${vira.toFixed(2)}deg) rotate(${giro.toFixed(2)}deg) scale(${esc.toFixed(4)})`;
-      el.style.zIndex = cai > 0.5 ? '40' : frente > 0.5 ? String(30 + Math.round(frente * 9)) : String(5 + Math.round(frente * 9));
-      el.style.opacity = String(lim(surge * 3));
+      const raioRoda = misto(0.5, 1, surge) * (1 + arco * 0.16); // toma impulso para fora antes de fechar
+      const raioPizza = (MEIO * S + abre * 0.055) * D;
+      const pe = -90 + Math.sin(fi) * 9; // na roda, a borda fica para cima
+      const volta = ((fim - pe) % 360 + 540) % 360 - 180;
+      const balanco = Math.sin(te * 3.1 + i * 1.7);
+      const tapa = Math.sin(Math.PI * trecho(te, BATE - 0.08, BATE + 0.3)); // ao bater, a massa ainda cede um pouco
+      f3.pose(i, {
+        x: misto(Math.sin(fi) * Rx * raioRoda, Math.cos(fim * RAD) * raioPizza, cai),
+        y: misto(Math.cos(fi) * Ry * raioRoda - A * 0.03, H + Math.sin(fim * RAD) * raioPizza, cai) - arco * A * 0.05,
+        z: (frente - 0.5) * 320 * ar + arco * 260,
+        esc: misto(s0 * (0.62 + 0.38 * frente) * Math.max(0, surge), S * D * (1 + batida * 0.03), cai),
+        giro: pe + volta * cai,
+        deita: (-46 - balanco * 7) * ar,
+        vira: (Math.sin(fi) * 46 - (1 - saida(nasce)) * 260) * ar,
+        rola: (Math.sin(te * 2.3 + i * 2.4) * 11) * ar,
+        dobra: (3.9 + Math.sin(te * 2.7 + i * 1.3) * 1.5) * ar,
+        queda: (2.1 + balanco * 0.75 + arco * 1.1) * ar + tapa * 0.12,
+        torce: Math.sin(te * 2 + i * 2.1) * 1.25 * ar,
+        solta: ar + abre * 0.02,
+        some: lim(nasce * 5),
+      });
+    }
+    f3?.pintar();
+    if (!plana.current!.hidden) {
+      const v = Math.max(0, mola(trecho(te, JUNTA, BATE)));
+      const el = plana.current!;
+      el.style.width = el.style.height = `${D}px`;
+      el.style.transform = `translate(-50%,-50%) translate3d(0,${H.toFixed(1)}px,0) rotate(${gira.toFixed(2)}deg) scale(${(S * v).toFixed(4)})`;
     }
 
     /* a marca nasce pequena no centro da roda e cresce até a largura da tela */
@@ -186,9 +209,8 @@ export function Abertura() {
           {[...'Forneria'].map((l, i) => <span key={i} className="letra" aria-hidden="true"><span style={{ '--i': i } as React.CSSProperties}>{l}</span></span>)}
         </h1>
         <div ref={chao} className="chao" />
-        <div ref={roda} className="roda" style={{ zIndex: 'auto' }} role="img" aria-label="Pizza com uma fatia de cada sabor da casa">
-          {FATIAS.map((id, i) => <img key={i} className="fatia" src={`/img/pizza-${id}.webp`} alt="" draggable={false} fetchPriority="high" style={{ clipPath: recorte(i) }} />)}
-        </div>
+        <canvas ref={tela} className="roda" role="img" aria-label="Pizza de calabresa cortada em oito fatias" />
+        <img ref={plana} hidden className="plana" src="/img/pizza-calabresa.webp" width={1000} height={1000} loading="lazy" alt="Pizza de calabresa" />
         <img ref={farinha} className="farinha" src="/img/farinha.webp" width={1200} height={800} alt="" />
         <div ref={saltos} aria-hidden="true">
           {SALTOS.map((s, i) => <img key={i} className="salto" src={`/img/peca-${s.id}.webp`} width={s.tam} height={s.tam} alt="" draggable={false} />)}
@@ -208,7 +230,7 @@ export function Abertura() {
         </div>
         <div ref={corte} className="corte">
           <h2>Borda alta,<br />miolo fino</h2>
-          <p>Cada fatia aqui é um sabor da casa. Na sua pizza, dá para misturar dois.</p>
+          <p>Calabresa, cebola roxa e azeitona sobre muita muçarela. É uma das seis favoritas da casa.</p>
         </div>
       </div>
     </section>

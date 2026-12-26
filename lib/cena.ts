@@ -42,6 +42,7 @@ export function useCena(raiz: RefObject<HTMLElement | null>, pintar: (q: Quadro)
     addEventListener('resize', medir, { signal });
     let atual = alvo(), antes = performance.now(), id = 0;
     const quadro = (t: number) => {
+      if (!raiz.current) return; // a página já saiu; a limpeza vem logo depois
       const dt = Math.max(0, t - antes);
       antes = t;
       const a = alvo();
