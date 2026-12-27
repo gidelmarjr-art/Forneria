@@ -220,7 +220,7 @@ export function Abertura() {
             <p className="text-lead">Pizza de forno a lenha, com massa de 48 horas. Peça um favorito da casa ou monte a sua.</p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link href="/monte" className="botao bg-farinha text-tomate2 hover:bg-queijo hover:text-carvao max-md:grow">Monte a sua</Link>
-              <a href="#favoritos" className="botao bg-tomate2 text-farinha hover:bg-carvao max-md:grow">Ver favoritos</a>
+              <Link href="/#favoritos" className="botao bg-tomate2 text-farinha hover:bg-carvao max-md:grow">Ver favoritos</Link>
             </div>
           </div>
           <div className="lado text-right">

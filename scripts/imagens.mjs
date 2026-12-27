@@ -92,7 +92,7 @@ await Promise.all([
   folha('folha-queijos', 2, ['catupiry', 'gorgonzola', 'parmesao', 'bufala'], peca),
   folha('folha-3d-a', 2, ['moto', 'caixa', 'forno', 'mesa'], icone),
   folha('folha-3d-b', 2, ['fatia', 'chama', 'massa', 'tomate'], icone),
-  foto('foto-forno', 1536), foto('foto-miolo', 1536), foto('foto-salao', 1536), foto('foto-fatia', 1024),
+  foto('foto-forno', 1536), foto('foto-miolo', 1536), foto('foto-casa', 1536, 84), foto('foto-mesa', 1024, 84), foto('foto-ingredientes', 1536, 84), foto('foto-descanso', 1024, 84),
   poeira('farinha', 1200),
 ]);
 console.log('imagens prontas em', PARA);

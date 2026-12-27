@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { favoritos, type Favorito } from '@/lib/dados';
 import { linkFavorito } from '@/lib/loja';
-import { reais } from '@/lib/pizza';
+import { precoReceita, reais } from '@/lib/pizza';
 
 const N = favoritos.length;
 const SAIDA = [0.23, 1, 0.32, 1] as const;
@@ -76,7 +76,7 @@ export function Favoritos() {
         <div className="grid items-center gap-x-10 gap-y-4 text-center md:grid-cols-[1fr_auto] md:text-left">
           <div aria-live="polite">
             <motion.div key={atual.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: SAIDA }}>
-              <h3>{atual.nome}, {reais(atual.preco)}</h3>
+              <h3>{atual.nome}, {reais(precoReceita(atual.receita, 'grande'))}</h3>
               <p className="mt-1.5 min-h-[3em] text-balance md:min-h-0">{atual.frase} Grande, 35 cm.</p>
             </motion.div>
           </div>

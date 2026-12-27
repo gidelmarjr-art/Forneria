@@ -50,8 +50,12 @@ export const precoItem = (item: Item, tamanho: TamanhoId) =>
 
 export function precoPizza(tamanho: TamanhoId, massa: MassaId, itens: readonly Item[]) {
   const soma = tamanhos[tamanho].preco + massas[massa].preco * tamanhos[tamanho].fator + itens.reduce((t, i) => t + precoItem(i, tamanho), 0);
-  return Math.round(soma * 2) / 2; // de 50 em 50 centavos
+  return Math.round(soma); // sem centavos
 }
+
+/** Preço de uma receita pronta: a mesma conta do montador, para os dois nunca discordarem. */
+export const precoReceita = (receita: { coberturas: CoberturaId[] }, tamanho: TamanhoId) =>
+  precoPizza(tamanho, 'tradicional', receita.coberturas.map((id) => ({ id, esq: true, dir: true })));
 
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 export const reais = (v: number) => moeda.format(v).replace(/,00$/, '');

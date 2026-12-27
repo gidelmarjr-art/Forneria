@@ -1,7 +1,7 @@
 'use client';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { coberturaIds, coberturas, favoritos, grupos, LIMITE, massaIds, massas, molhoIds, molhos, tamanhoIds, tamanhos, type CoberturaId, type MassaId, type MolhoId, type TamanhoId } from '@/lib/dados';
+import { coberturaIds, coberturas, grupos, LIMITE, massaIds, massas, molhoIds, molhos, pizzas, tamanhoIds, tamanhos, type CoberturaId, type MassaId, type MolhoId, type TamanhoId } from '@/lib/dados';
 import { linkPizza } from '@/lib/loja';
 import { lugares, naMetade, precoItem, precoPizza, reais, type Alvo, type Item } from '@/lib/pizza';
 
@@ -21,11 +21,15 @@ export function Montador() {
   const reduz = useReducedMotion();
   const palco = useRef<HTMLElement>(null);
 
-  // vindo de um favorito, a receita já chega na bancada
+  // vindo dos favoritos ou do cardápio, a receita já chega na bancada
   useEffect(() => {
-    const f = favoritos.find((x) => x.id === new URLSearchParams(location.search).get('sabor'));
+    const pedido = new URLSearchParams(location.search);
+    const f = pizzas.find((x) => x.id === pedido.get('sabor'));
     if (!f) return;
+    const tam = tamanhoIds.find((x) => x === pedido.get('tamanho'));
+    if (tam) setTamanho(tam);
     setMolho(f.receita.molho);
+    setMucarela(!f.receita.semQueijo);
     setItens(f.receita.coberturas.map((id) => ({ id, esq: true, dir: true })));
     setAviso(`Receita da ${f.nome} na bancada. Agora mude o que quiser.`);
   }, []);

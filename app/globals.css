@@ -12,8 +12,14 @@
   --color-carvao2: #2a1e17;
   --color-queijo: #f4b223;
   --color-manjericao: #1d5a37;
+  /* depois dos favoritos: um papel, uma tinta */
+  --color-papel: #faf9f6;
+  --color-papel2: #f0eee9;
+  --color-tinta: #1b1715;
+  --color-cinza: #5f5851;
 
   --font-titulo: var(--fonte-titulo), 'Arial Black', Impact, sans-serif;
+  --font-fina: var(--fonte-fina), Didot, 'Bodoni MT', serif;
   --font-corpo: var(--fonte-corpo), system-ui, sans-serif;
 
   --text-peq: 0.9375rem;
@@ -40,6 +46,7 @@
   h1, h2, h3 { @apply font-titulo font-normal text-balance; letter-spacing: -0.03em; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   ::selection { background: var(--color-queijo); color: var(--color-carvao); }
@@ -48,6 +55,15 @@
 @layer components {
   .botao { @apply inline-flex min-h-14 items-center justify-center rounded-full px-8 font-semibold whitespace-nowrap no-underline; transition: transform 160ms var(--ease-saida), background-color 160ms ease, color 160ms ease; }
   .botao:active { transform: scale(0.96); }
+  .folha { max-width: 2000px; margin-inline: auto; padding-inline: var(--spacing-margem); }
+  /* títulos das seções depois dos favoritos: Bodoni, a letra de Parma */
+  .fino { @apply font-fina; font-size: clamp(2.625rem, 1.55rem + 3.6vw, 5.25rem); font-weight: 500; font-variation-settings: 'opsz' 20; line-height: 0.98; letter-spacing: -0.04em; } /* corte óptico menor: os traços finos não somem na tela */
+  .fino3 { @apply font-fina; font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2rem); font-weight: 500; font-variation-settings: 'opsz' 11; line-height: 1.1; letter-spacing: -0.03em; }
+  .botao-tinta { @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-tinta px-7 font-medium whitespace-nowrap text-papel; transition: transform 160ms var(--ease-saida), background-color 200ms ease; }
+  .botao-tinta:hover { background: var(--color-tomate2); }
+  .botao-tinta:active { transform: scale(0.97); }
+  .elo-fino { @apply inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-[6px]; transition: text-decoration-color 200ms ease; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+  .elo-fino:hover { text-decoration-color: currentColor; }
   .elo { @apply font-semibold underline underline-offset-4 decoration-2; }
 }
 
@@ -95,18 +111,19 @@
 }
 
 /* ---------- Montagem na página inicial ---------- */
-.montagem { height: 380vh; background: var(--color-farinha); }
-.montagem .palco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--spacing-margem); padding-inline: var(--spacing-margem); }
-.montagem .passo { transition: opacity 260ms ease; opacity: 0.42; }
-.montagem .passo.agora { opacity: 1; }
+.montagem { height: 340vh; background: var(--color-papel); color: var(--color-tinta); }
+.montagem .palco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 6vw, 96px); max-width: 2000px; margin-inline: auto; padding-inline: var(--spacing-margem); }
+.montagem .passo { transition: color 260ms ease; color: #8b847c; }
+.montagem .passo.agora { color: inherit; }
 .montagem .passo .detalhe { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease-saida); }
 .montagem .passo .detalhe > p { overflow: hidden; }
 .montagem .passo.agora .detalhe { grid-template-rows: 1fr; }
 @media (max-width: 900px) {
-  .montagem { height: 320vh; }
-  .montagem .palco { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 12px; padding-block: 24px 22px; }
+  .montagem { height: 300vh; }
+  .montagem .palco { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 12px; padding-block: 84px 22px; }
   .montagem .passos { display: grid; }
-  .montagem .passo { grid-area: 1 / 1; opacity: 0; }
+  .montagem .passo { grid-area: 1 / 1; opacity: 0; transition: opacity 260ms ease; }
+  .montagem .passo.agora { opacity: 1; }
 }
 
 /* A pizza em camadas, usada no montador e na página inicial */
@@ -134,13 +151,17 @@
 @keyframes risca { from { scale: 0 1; } }
 
 /* ---------- Forno ---------- */
-.forno { height: 280vh; background: var(--color-carvao); color: var(--color-farinha); }
+.forno { height: 260vh; background: var(--color-papel); color: var(--color-tinta); }
 .forno .boca { position: absolute; inset: 0; will-change: clip-path; }
 .forno .boca img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; will-change: transform; }
 
 /* ---------- Caixa ---------- */
-.caixa { height: 300vh; background: var(--color-queijo); }
+.caixa { height: 210vh; background: var(--color-papel2); color: var(--color-tinta); }
 .papelao { background: #b98d5e url('/img/caixa.webp') center / 128% 128%; }
+@media (max-width: 900px) { /* sem prender a tela: o texto pode crescer à vontade */
+  .caixa { height: auto; }
+  .caixa .palco { position: relative; height: auto; }
+}
 
 /* ---------- Ícones 3D ---------- */
 .icone3d { perspective: 700px; }
@@ -153,6 +174,14 @@
 .duvida[open]::details-content { height: auto; }
 .duvida summary { list-style: none; }
 .duvida summary::-webkit-details-marker { display: none; }
+
+/* ---------- Cardápio ---------- */
+.prato .abre { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 380ms var(--ease-saida); }
+.prato .abre > div { overflow: hidden; visibility: hidden; transition: visibility 0s 380ms; }
+.prato[data-aberto] .abre { grid-template-rows: 1fr; }
+.prato[data-aberto] .abre > div { visibility: visible; transition-delay: 0s; }
+@media (min-width: 901px) { .prato .abre { display: none; } }
+
 .duvida .mais { transition: transform 220ms var(--ease-saida); }
 .duvida[open] .mais { transform: rotate(45deg); }
 

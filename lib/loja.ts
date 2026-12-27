@@ -1,12 +1,14 @@
-import { coberturas, contato, horarios, massas, molhos, tamanhos, type Favorito, type MassaId, type MolhoId, type TamanhoId } from './dados';
-import { precoPizza, reais, type Item } from './pizza';
+import { coberturas, contato, horarios, massas, molhos, tamanhos, type Favorito, type MassaId, type MolhoId, type Pizza, type TamanhoId } from './dados';
+import { precoPizza, precoReceita, reais, type Item } from './pizza';
 
 export const linkWhatsApp = (mensagem: string) => `https://wa.me/${contato.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 export const linkMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(['Forneria', ...contato.endereco].join(', '))}`;
 export const linkInstagram = `https://instagram.com/${contato.instagram}`;
 export const linkTelefone = `tel:${contato.telefone.replace(/\D/g, '')}`;
 
-export const linkFavorito = (f: Favorito) => linkWhatsApp(`Oi, Forneria! Quero pedir:\n1 pizza ${f.nome}, grande\nTotal: ${reais(f.preco)}`);
+export const linkFavorito = (f: Favorito) => linkWhatsApp(`Oi, Forneria! Quero pedir:\n1 pizza ${f.nome}, grande\nTotal: ${reais(precoReceita(f.receita, 'grande'))}`);
+
+export const linkCardapio = (p: Pizza, t: TamanhoId) => linkWhatsApp(`Oi, Forneria! Quero pedir:\n1 pizza ${p.nome}, ${tamanhos[t].nome.toLowerCase()} (${tamanhos[t].medida})\nTotal: ${reais(precoReceita(p.receita, t))}`);
 
 const juntar = (itens: readonly Item[]) => itens.map((i) => coberturas[i.id].nome.toLowerCase()).join(', ') || 'só molho e muçarela';
 

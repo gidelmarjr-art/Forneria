@@ -14,7 +14,7 @@ export interface Quadro { p: number; t: number; dt: number; L: number; A: number
 
 /**
  * Liga uma seção alta com palco fixo à rolagem. `pintar` recebe o avanço de 0 a 1, já amaciado, só
- * enquanto a seção está na tela. Com movimento reduzido, pinta uma única vez, no avanço `repouso`.
+ * enquanto a seção está na tela. Se o palco não estiver preso, o avanço acompanha a passagem dele pela tela. Com movimento reduzido, pinta uma única vez, no avanço `repouso`.
  */
 export function useCena(raiz: RefObject<HTMLElement | null>, pintar: (q: Quadro) => void, repouso: number) {
   const ultima = useRef(pintar);
@@ -30,7 +30,8 @@ export function useCena(raiz: RefObject<HTMLElement | null>, pintar: (q: Quadro)
     const medir = () => { L = secao.clientWidth; A = palco.clientHeight; };
     const alvo = () => {
       const curso = secao.offsetHeight - A;
-      return curso > 0 ? lim(-secao.getBoundingClientRect().top / curso) : 0;
+      const topo = secao.getBoundingClientRect().top;
+      return lim(curso > 0 ? -topo / curso : (innerHeight * 0.65 - topo) / (innerHeight * 0.75));
     };
     medir();
     if (calmo) {

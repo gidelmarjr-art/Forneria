@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Dela_Gothic_One, Onest } from 'next/font/google';
+import { Bodoni_Moda, Dela_Gothic_One, Onest } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Movimento } from '@/components/Movimento';
 import './globals.css';
 
 const titulo = Dela_Gothic_One({ subsets: ['latin'], weight: '400', variable: '--fonte-titulo', adjustFontFallback: false });
+const fina = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], variable: '--fonte-fina' });
 const corpo = Onest({ subsets: ['latin'], variable: '--fonte-corpo' });
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export const viewport: Viewport = { themeColor: '#c4170c' };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${titulo.variable} ${corpo.variable}`} data-scroll-behavior="smooth">
+    <html lang="pt-BR" className={`${titulo.variable} ${fina.variable} ${corpo.variable}`} data-scroll-behavior="smooth">
       <body>
         <a href="#conteudo" className="fixed top-3 left-3 z-70 -translate-y-24 rounded-full bg-carvao px-5 py-3 text-farinha focus:translate-y-0">Pular para o conteúdo</a>
         <Movimento>{children}</Movimento>

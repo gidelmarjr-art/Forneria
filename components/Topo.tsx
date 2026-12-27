@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-
-const ELOS = [['Favoritos', '/#favoritos'], ['O forno', '/#forno'], ['Como pedir', '/#pedir'], ['A casa', '/#casa'], ['Dúvidas', '/#duvidas']] as const;
+import { ELOS } from '@/lib/dados';
 
 /** No alto da página fica solto sobre a cena; depois some ao descer e volta, com fundo, ao subir. */
 export function Topo() {
@@ -22,18 +21,18 @@ export function Topo() {
   }, []);
   const fixo = estado === 'fixo';
   return (
-    <header className={`topo z-60 inset-x-0 top-0 flex h-18 items-center justify-between gap-4 px-margem text-farinha ${estado === 'alto' ? 'absolute' : `fixed bg-carvao transition-[translate,opacity] duration-300 ease-saida ${fixo ? '' : '-translate-y-full'}`}`} inert={estado === 'escondido'}>
+    <header className={`topo z-60 inset-x-0 top-0 flex h-18 items-center justify-between gap-4 px-margem ${estado === 'alto' ? 'absolute text-farinha' : `fixed bg-papel text-tinta transition-[translate,opacity] duration-300 ease-saida ${fixo ? '' : '-translate-y-full'}`}`} inert={estado === 'escondido'}>
       <Link href="/" className={`font-titulo text-[1.375rem] tracking-[-0.04em] ${estado === 'alto' ? 'invisible max-md:hidden' : ''}`}>Forneria</Link>
       <nav aria-label="Principal" className="flex gap-7 max-md:hidden">
-        {ELOS.map(([nome, para]) => <a key={para} href={para} className="py-2 font-semibold underline-offset-6 hover:underline">{nome}</a>)}
+        {ELOS.map(([nome, para]) => <Link key={para} href={para} className="py-2 font-semibold underline-offset-6 hover:underline">{nome}</Link>)}
       </nav>
       <details className="group relative md:hidden">
         <summary className="grid min-h-11 cursor-pointer list-none place-items-center font-semibold [&::-webkit-details-marker]:hidden">Menu</summary>
-        <nav aria-label="Principal" className="absolute top-12 left-0 grid w-56 rounded-3xl bg-carvao p-3" onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}>
-          {ELOS.map(([nome, para]) => <a key={para} href={para} className="rounded-2xl px-4 py-3 font-semibold active:bg-carvao2">{nome}</a>)}
+        <nav aria-label="Principal" className="absolute top-12 left-0 grid w-56 rounded-3xl bg-tinta p-3 text-papel" onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}>
+          {ELOS.map(([nome, para]) => <Link key={para} href={para} className="rounded-2xl px-4 py-3 font-semibold active:bg-carvao2">{nome}</Link>)}
         </nav>
       </details>
-      <Link href="/monte" className={`botao min-h-11 px-6 ${fixo ? 'bg-tomate text-farinha hover:bg-tomate2' : 'bg-farinha text-tomate2 hover:bg-queijo hover:text-carvao'}`}>Monte a sua</Link>
+      <Link href="/monte" className={`botao min-h-11 px-6 ${fixo ? 'bg-tinta text-papel hover:bg-tomate2' : 'bg-farinha text-tomate2 hover:bg-queijo hover:text-carvao'}`}>Monte a sua</Link>
     </header>
   );
 }

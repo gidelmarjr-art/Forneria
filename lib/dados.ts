@@ -17,9 +17,9 @@ export const horarios: Record<number, readonly [number, number] | null> = {
 /* ---------- Montador ---------- */
 
 export const tamanhos = {
-  broto: { nome: 'Broto', medida: '25 cm', fatias: 4, preco: 29, fator: 0.6, escala: 0.76 },
-  media: { nome: 'Média', medida: '30 cm', fatias: 6, preco: 39, fator: 0.8, escala: 0.88 },
-  grande: { nome: 'Grande', medida: '35 cm', fatias: 8, preco: 49, fator: 1, escala: 1 },
+  broto: { nome: 'Broto', medida: '25 cm', fatias: 4, preco: 25, fator: 0.6, escala: 0.76 },
+  media: { nome: 'Média', medida: '30 cm', fatias: 6, preco: 34, fator: 0.8, escala: 0.88 },
+  grande: { nome: 'Grande', medida: '35 cm', fatias: 8, preco: 42, fator: 1, escala: 1 },
 } as const;
 export type TamanhoId = keyof typeof tamanhos;
 export const tamanhoIds = Object.keys(tamanhos) as TamanhoId[];
@@ -92,30 +92,91 @@ export interface Favorito {
   id: string;
   nome: string;
   frase: string;
-  preco: number;
   /** Cor que toma a seção quando a pizza está no centro. */
   fundo: string;
   texto: 'claro' | 'escuro';
-  /** Receita que abre pronta no montador. */
+  /** Receita que abre pronta no montador; o preço sai da soma do tamanho com as coberturas. */
   receita: { molho: MolhoId; coberturas: CoberturaId[] };
   /** Ingredientes que saltam em volta da pizza. */
   soltos: [CoberturaId, CoberturaId, CoberturaId, CoberturaId];
 }
 export const favoritos: Favorito[] = [
-  { id: 'margherita', nome: 'Margherita', frase: 'Tomate pelado, muçarela fresca, manjericão e azeite.', preco: 58, fundo: '#1d5a37', texto: 'claro', receita: { molho: 'tomate', coberturas: ['bufala', 'manjericao'] }, soltos: ['manjericao', 'tomate', 'bufala', 'manjericao'] },
-  { id: 'calabresa', nome: 'Calabresa', frase: 'Calabresa defumada, cebola roxa, muçarela e azeitona.', preco: 56, fundo: '#f4b223', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['calabresa', 'cebola', 'azeitona'] }, soltos: ['calabresa', 'cebola', 'azeitona', 'calabresa'] },
-  { id: 'quatro-queijos', nome: '4 queijos', frase: 'Muçarela, provolone, gorgonzola e parmesão, com um fio de mel.', preco: 64, fundo: '#0f4c5c', texto: 'claro', receita: { molho: 'branco', coberturas: ['gorgonzola', 'parmesao', 'bufala'] }, soltos: ['gorgonzola', 'parmesao', 'bufala', 'gorgonzola'] },
-  { id: 'portuguesa', nome: 'Portuguesa', frase: 'Presunto, ovo, cebola, ervilha, azeitona e muçarela.', preco: 62, fundo: '#f3a59b', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['presunto', 'ovo', 'cebola', 'azeitona'] }, soltos: ['ovo', 'presunto', 'azeitona', 'cebola'] },
-  { id: 'frango', nome: 'Frango', frase: 'Frango desfiado e temperado, catupiry, milho e salsinha.', preco: 60, fundo: '#d9551c', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['frango', 'catupiry', 'milho'] }, soltos: ['milho', 'catupiry', 'frango', 'milho'] },
-  { id: 'parma', nome: 'Parma', frase: 'Presunto de parma, rúcula, tomate assado e lascas de parmesão.', preco: 74, fundo: '#5a1431', texto: 'claro', receita: { molho: 'tomate', coberturas: ['parma', 'rucula', 'tomate', 'parmesao'] }, soltos: ['rucula', 'tomate', 'parma', 'parmesao'] },
+  { id: 'margherita', nome: 'Margherita', frase: 'Tomate pelado, muçarela fresca, manjericão e azeite.', fundo: '#1d5a37', texto: 'claro', receita: { molho: 'tomate', coberturas: ['bufala', 'manjericao'] }, soltos: ['manjericao', 'tomate', 'bufala', 'manjericao'] },
+  { id: 'calabresa', nome: 'Calabresa', frase: 'Calabresa defumada, cebola roxa, muçarela e azeitona.', fundo: '#f4b223', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['calabresa', 'cebola', 'azeitona'] }, soltos: ['calabresa', 'cebola', 'azeitona', 'calabresa'] },
+  { id: 'quatro-queijos', nome: '4 queijos', frase: 'Muçarela, provolone, gorgonzola e parmesão, com um fio de mel.', fundo: '#0f4c5c', texto: 'claro', receita: { molho: 'branco', coberturas: ['gorgonzola', 'parmesao', 'bufala'] }, soltos: ['gorgonzola', 'parmesao', 'bufala', 'gorgonzola'] },
+  { id: 'portuguesa', nome: 'Portuguesa', frase: 'Presunto, ovo, cebola, ervilha, azeitona e muçarela.', fundo: '#f3a59b', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['presunto', 'ovo', 'cebola', 'azeitona'] }, soltos: ['ovo', 'presunto', 'azeitona', 'cebola'] },
+  { id: 'frango', nome: 'Frango', frase: 'Frango desfiado e temperado, catupiry, milho e salsinha.', fundo: '#d9551c', texto: 'escuro', receita: { molho: 'tomate', coberturas: ['frango', 'catupiry', 'milho'] }, soltos: ['milho', 'catupiry', 'frango', 'milho'] },
+  { id: 'parma', nome: 'Parma', frase: 'Presunto de parma, rúcula, tomate assado e lascas de parmesão.', fundo: '#5a1431', texto: 'claro', receita: { molho: 'tomate', coberturas: ['parma', 'rucula', 'tomate', 'parmesao'] }, soltos: ['rucula', 'tomate', 'parma', 'parmesao'] },
+];
+
+/* ---------- Cardápio ---------- */
+
+export interface Pizza {
+  id: string;
+  nome: string;
+  frase: string;
+  grupo: 'classicas' | 'casa';
+  /** Quando existe foto em public/img/pizza-<id>.webp; sem ela, a pizza é montada com as camadas. */
+  foto?: boolean;
+  receita: { molho: MolhoId; coberturas: CoberturaId[]; semQueijo?: boolean };
+}
+const favorito = (id: string, grupo: Pizza['grupo'], nome?: string): Pizza => {
+  const f = favoritos.find((x) => x.id === id)!;
+  return { id, nome: nome ?? f.nome, frase: f.frase, grupo, foto: true, receita: f.receita };
+};
+export const pizzas: Pizza[] = [
+  favorito('margherita', 'classicas'),
+  favorito('calabresa', 'classicas'),
+  favorito('portuguesa', 'classicas'),
+  favorito('quatro-queijos', 'classicas'),
+  favorito('frango', 'classicas', 'Frango com catupiry'),
+  { id: 'marinara', nome: 'Marinara', frase: 'Tomate pelado, alho, manjericão e azeite. Não leva queijo.', grupo: 'classicas', receita: { molho: 'tomate', coberturas: ['alho', 'manjericao'], semQueijo: true } },
+  favorito('parma', 'casa'),
+  { id: 'camarao', nome: 'Camarão', frase: 'Camarão salteado, catupiry, alho frito e tomate assado.', grupo: 'casa', receita: { molho: 'tomate', coberturas: ['camarao', 'catupiry', 'alho', 'tomate'] } },
+  { id: 'bufala-pesto', nome: 'Búfala e pesto', frase: 'Pesto de manjericão, muçarela de búfala e tomate assado.', grupo: 'casa', receita: { molho: 'pesto', coberturas: ['bufala', 'tomate', 'manjericao'] } },
+  { id: 'cogumelos', nome: 'Cogumelos', frase: 'Molho branco, cogumelos, parmesão e alho frito.', grupo: 'casa', receita: { molho: 'branco', coberturas: ['cogumelo', 'parmesao', 'alho'] } },
+  { id: 'gorgonzola-bacon', nome: 'Gorgonzola e bacon', frase: 'Molho branco, gorgonzola, bacon e cebola roxa.', grupo: 'casa', receita: { molho: 'branco', coberturas: ['gorgonzola', 'bacon', 'cebola'] } },
+  { id: 'linguica', nome: 'Linguiça artesanal', frase: 'Linguiça fresca, pimentão assado, cebola roxa e muçarela.', grupo: 'casa', receita: { molho: 'tomate', coberturas: ['linguica', 'pimentao', 'cebola'] } },
+];
+export const gruposPizza = [{ id: 'classicas', nome: 'Clássicas' }, { id: 'casa', nome: 'Da casa' }] as const;
+
+/** O que acompanha a pizza. */
+export const acompanham = [
+  { nome: 'Para começar', itens: [
+    { nome: 'Focaccia da casa', frase: 'Alecrim, azeite e sal grosso', preco: 26 },
+    { nome: 'Burrata', frase: 'Tomate assado, pesto e pão do forno', preco: 54 },
+    { nome: 'Carpaccio', frase: 'Rúcula, alcaparra e parmesão', preco: 48 },
+  ] },
+  { nome: 'Sobremesas', itens: [
+    { nome: 'Tiramisù', frase: 'Mascarpone, café e cacau', preco: 28 },
+    { nome: 'Cannoli', frase: 'Ricota doce e pistache', preco: 24 },
+    { nome: 'Affogato', frase: 'Sorvete de creme e café quente', preco: 22 },
+  ] },
+  { nome: 'Bebidas', itens: [
+    { nome: 'Vinho em taça', frase: 'Tinto, branco ou rosé', preco: 32 },
+    { nome: 'Negroni', frase: 'Gim, vermute tinto e Campari', preco: 36 },
+    { nome: 'Limonada siciliana', frase: 'Feita na hora, com manjericão', preco: 14 },
+  ] },
+];
+
+/* ---------- Como receber ---------- */
+
+export const servicos = [
+  { icone: 'moto', nome: 'Entrega', texto: 'Até 6 km da casa, em 40 a 60 minutos. Taxa a partir de R$ 8, conforme o endereço.', acao: 'Pedir para entregar', msg: 'Oi, Forneria! Quero pedir uma pizza para entrega.' },
+  { icone: 'caixa', nome: 'Retirada', texto: 'Pronta em cerca de 25 minutos. Avisamos pelo WhatsApp quando ela sair do forno.', acao: 'Pedir para retirar', msg: 'Oi, Forneria! Quero pedir uma pizza para retirar.' },
+  { icone: 'mesa', nome: 'Salão', texto: 'De terça a domingo. Para grupos a partir de 8 pessoas, reserve com um dia de antecedência.', acao: 'Reservar uma mesa', msg: 'Oi, Forneria! Quero reservar uma mesa.' },
 ];
 
 /* ---------- Dúvidas ---------- */
 
 export const duvidas = [
   { p: 'Dá para pedir meio a meio?', r: 'Dá. No montador, toque em "Metade 1" e "Metade 2" e monte cada uma com as coberturas que quiser. O preço soma metade de cada uma.' },
-  { p: 'Como faço o pedido?', r: 'Escolha um favorito ou monte a sua pizza. O botão abre o WhatsApp com o pedido escrito e o total. Endereço, taxa de entrega e pagamento são combinados na conversa.' },
+  { p: 'Como faço o pedido?', r: 'Escolha no cardápio ou monte a sua pizza. O botão abre o WhatsApp com o pedido escrito e o total. Endereço, taxa de entrega e pagamento são combinados na conversa.' },
   { p: 'Quais são os tamanhos?', r: 'Broto de 25 cm com 4 fatias, média de 30 cm com 6 e grande de 35 cm com 8.' },
-  { p: 'Tem opção sem carne?', r: 'Tem. A margherita e a 4 queijos não levam carne, e no montador há nove coberturas da horta, além dos queijos.' },
+  { p: 'Tem opção sem carne?', r: 'Tem. Margherita, 4 queijos, marinara, búfala e pesto e cogumelos não levam carne. No montador há ainda nove coberturas da horta, além dos queijos.' },
   { p: 'E para quem tem alergia?', r: 'Todas as pizzas têm glúten, e a cozinha também trabalha com leite, ovo, castanha e frutos do mar. Avise no pedido antes de confirmar.' },
 ];
+
+/* ---------- Menu ---------- */
+
+export const ELOS = [['Favoritos', '/#favoritos'], ['Cardápio', '/#cardapio'], ['A cozinha', '/#cozinha'], ['Como pedir', '/#pedir'], ['A casa', '/#casa']] as const;

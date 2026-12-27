@@ -1,29 +1,38 @@
 import { contato } from '@/lib/dados';
-import { linkInstagram, linkMapa, linkTelefone } from '@/lib/loja';
+import { linkMapa, linkTelefone, linkWhatsApp } from '@/lib/loja';
+import { Foto } from './Foto';
 import { Surge } from './Movimento';
 import { Horarios, Situacao } from './Situacao';
 
 export function Casa() {
   return (
-    <section id="casa" aria-labelledby="t-casa" className="bg-manjericao text-farinha">
-      <div className="h-[78svh] overflow-hidden max-md:h-[52svh]">
-        <img src="/img/foto-salao.webp" width={1536} height={1024} loading="lazy" alt="Salão com forno de azulejo vermelho aceso ao fundo e uma pizza na mesa" className="size-full object-cover object-[50%_60%]" />
-      </div>
-      <div className="grid grid-cols-[1.9fr_1fr_.8fr] gap-10 px-margem py-[clamp(64px,7vw,112px)] max-md:grid-cols-1">
-        <Surge>
-          <h2 id="t-casa" className="text-[clamp(2.375rem,1.4rem+3vw,4.25rem)]">Tem lugar perto do forno</h2>
-          <p className="mt-6 text-lead font-semibold"><Situacao /></p>
-        </Surge>
-        <Surge atraso={0.08}><h3 className="mb-4">Horários</h3><Horarios /></Surge>
-        <Surge atraso={0.16}>
-          <h3 className="mb-4">Onde fica</h3>
-          <address className="not-italic">{contato.endereco.map((l) => <span key={l} className="block">{l}</span>)}</address>
-          <div className="mt-4 grid justify-items-start gap-1.5">
-            <a className="elo py-1" href={linkMapa} target="_blank" rel="noopener">Ver no mapa</a>
-            <a className="elo py-1" href={linkTelefone}>{contato.telefone}</a>
-            <a className="elo py-1" href={linkInstagram} target="_blank" rel="noopener">@{contato.instagram}</a>
-          </div>
-        </Surge>
+    <section id="casa" aria-labelledby="t-casa" className="bg-papel py-secao text-tinta">
+      <div className="folha">
+        <div className="grid grid-cols-12 items-end gap-x-6 gap-y-6 max-md:grid-cols-1">
+          <Surge className="col-span-7 max-md:col-span-1"><h2 id="t-casa" className="fino">Uma sala tranquila,<br />um forno aceso</h2></Surge>
+          <Surge atraso={0.08} className="col-span-4 col-start-9 max-md:col-span-1 max-md:col-start-1"><p className="text-lead text-cinza">Poucas mesas, luz baixa e o forno à vista de todos. Venha com calma.</p></Surge>
+        </div>
+        <div className="mt-[clamp(40px,5vw,72px)] grid grid-cols-12 gap-6 max-md:grid-cols-1 max-md:gap-4">
+          <Foto nome="foto-casa" largura={1536} altura={1024} alt="Salão de paredes claras, mesas de carvalho e o forno a lenha aceso ao fundo" className="col-span-8 h-[min(76svh,720px)] max-md:col-span-1 max-md:h-auto max-md:aspect-4/3" foco="70% 50%" />
+          <Foto nome="foto-mesa" largura={1024} altura={1280} alt="Margherita servida em prato de cerâmica, com taça de vinho tinto e guardanapo de linho" className="col-span-4 h-[min(76svh,720px)] max-md:hidden" foco="45% 70%" />
+        </div>
+        <div className="mt-[clamp(40px,5vw,72px)] grid grid-cols-12 gap-x-6 gap-y-10 max-md:grid-cols-1">
+          <Surge className="col-span-4 max-md:col-span-1">
+            <h3 className="fino3">Horários</h3>
+            <p className="mt-1.5 mb-4 text-cinza"><Situacao /></p>
+            <Horarios />
+          </Surge>
+          <Surge atraso={0.08} className="col-span-4 max-md:col-span-1">
+            <h3 className="fino3">Endereço</h3>
+            <address className="mt-1.5 text-cinza not-italic">{contato.endereco.map((l) => <span key={l} className="block">{l}</span>)}</address>
+            <div className="mt-3 grid justify-items-start"><a className="elo-fino" href={linkMapa} target="_blank" rel="noopener">Ver no mapa</a><a className="elo-fino" href={linkTelefone}>{contato.telefone}</a></div>
+          </Surge>
+          <Surge atraso={0.16} className="col-span-4 max-md:col-span-1">
+            <h3 className="fino3">Reservas</h3>
+            <p className="mt-1.5 mb-6 max-w-xs text-cinza">Guardamos a sua mesa por 15 minutos. Para aniversários e grupos, combine o menu com a gente.</p>
+            <a href={linkWhatsApp('Oi, Forneria! Quero reservar uma mesa.')} target="_blank" rel="noopener" className="botao-tinta">Reservar uma mesa</a>
+          </Surge>
+        </div>
       </div>
     </section>
   );
