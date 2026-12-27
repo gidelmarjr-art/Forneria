@@ -61,43 +61,6 @@ O site tem uma composição própria para telas de até 900 px de largura.
 
 ![Abertura, favoritos, cardápio e montador no celular](docs/celular.webp)
 
-## Como rodar
-
-Você precisa do [Node.js](https://nodejs.org) 20.9 ou mais novo.
-
-```bash
-git clone https://github.com/gidelmarjr-art/Forneria.git
-cd Forneria
-npm install
-npm run dev
-```
-
-Depois, abra <http://localhost:3200>.
-
-| Comando            | O que faz                                                |
-| ------------------ | -------------------------------------------------------- |
-| `npm run dev`      | Abre o site em desenvolvimento, na porta 3200            |
-| `npm run build`    | Gera a versão final (precisa de internet para as fontes) |
-| `npm run start`    | Abre a versão final já gerada, na porta 3201             |
-| `npm run tipos`    | Confere os tipos do TypeScript                           |
-| `npm run formatar` | Formata os arquivos com o Prettier                       |
-| `npm run imagens`  | Refaz as imagens de `public/img` a partir de `materiais` |
-
-## Como mudar o conteúdo
-
-Quase tudo o que se troca no dia a dia está em `src/dados`:
-
-| Quero mudar                             | Arquivo                     |
-| --------------------------------------- | --------------------------- |
-| WhatsApp, telefone, endereço e horários | `src/dados/contato.ts`      |
-| Pizzas, entradas, sobremesas e bebidas  | `src/dados/cardapio.ts`     |
-| Pizzas favoritas e a cor de cada uma    | `src/dados/favoritos.ts`    |
-| Tamanhos, massas, molhos, coberturas    | `src/dados/ingredientes.ts` |
-| Textos de entrega, retirada e salão     | `src/dados/servicos.ts`     |
-| Perguntas frequentes                    | `src/dados/duvidas.ts`      |
-| Links do menu                           | `src/dados/menu.ts`         |
-| Cores e fontes                          | `src/estilos/tema.css`      |
-
 ### Como o preço é calculado
 
 O preço das pizzas não é escrito à mão. Ele é a soma do tamanho, da massa e das coberturas, então o cardápio, os favoritos e o montador sempre mostram o mesmo valor.
@@ -152,14 +115,3 @@ docs/             Fotos deste README
 - **Fatias:** `src/lib/fatias3d.ts` cria as fatias com volume e dobra. Se o aparelho não tiver WebGL, a abertura usa a foto da pizza.
 - **Pedido:** `src/lib/links.ts` escreve a mensagem do WhatsApp. O site não tem servidor de pedidos, banco de dados nem pagamento.
 - **Acessibilidade:** quem prefere menos movimento no aparelho vê o site sem as animações de rolagem. Há também atalho para o conteúdo e avisos do montador para leitores de tela.
-
-## Antes de publicar
-
-Os dados atuais são **de amostra**. Antes de colocar o site no ar:
-
-- [ ] Trocar WhatsApp, telefone, Instagram, endereço e horários em `src/dados/contato.ts`. O número atual é só de zeros, e o pedido não chega a ninguém.
-- [ ] Conferir pizzas, preços, taxa e prazo de entrega com a pizzaria.
-- [ ] Conferir as respostas das perguntas frequentes, principalmente a de alergia.
-- [ ] Trocar as fotos por fotos reais da casa e das pizzas. As atuais foram geradas por computador.
-- [ ] Definir `NEXT_PUBLIC_SITE_URL` com o endereço final, para a imagem de compartilhamento funcionar.
-- [ ] Rodar `npm run build` e testar o pedido em um celular.
