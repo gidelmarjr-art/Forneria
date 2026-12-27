@@ -1,0 +1,18 @@
+/* ---------- Forno ---------- */
+.forno {
+  height: 260vh;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+.forno .boca {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+.forno .boca img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+  will-change: transform;
+}

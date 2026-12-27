@@ -1,0 +1,24 @@
+/* ---------- Dúvidas ---------- */
+.duvida::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 280ms var(--ease-saida),
+    content-visibility 280ms allow-discrete;
+}
+.duvida[open]::details-content {
+  height: auto;
+}
+.duvida summary {
+  list-style: none;
+}
+.duvida summary::-webkit-details-marker {
+  display: none;
+}
+
+.duvida .mais {
+  transition: transform 220ms var(--ease-saida);
+}
+.duvida[open] .mais {
+  transform: rotate(45deg);
+}

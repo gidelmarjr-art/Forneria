@@ -1,0 +1,39 @@
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cena {
+    height: auto !important;
+  }
+  .palco {
+    position: relative;
+    min-height: 100svh;
+  }
+  .abertura .corte {
+    display: none;
+  }
+  .icone3d img,
+  .fogo-vivo,
+  .cai,
+  .espalha,
+  .derrete,
+  .assenta,
+  .risca,
+  .abertura .marca .letra > span {
+    animation: none;
+  }
+  .duvida::details-content {
+    transition: none;
+  }
+  .montagem .passo {
+    opacity: 1;
+  }
+  .montagem .passo .detalhe {
+    grid-template-rows: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .montagem .passo {
+    grid-area: auto;
+  }
+}

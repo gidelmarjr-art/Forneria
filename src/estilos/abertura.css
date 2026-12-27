@@ -1,0 +1,152 @@
+/* ---------- Abertura: movida por components/Abertura.tsx; as fatias são de lib/fatias3d.ts ---------- */
+.abertura {
+  height: 290vh;
+  background: var(--color-tomate);
+  color: var(--color-farinha);
+}
+.abertura .marca {
+  position: absolute;
+  z-index: 20;
+  top: clamp(118px, 14.5svh, 144px); /* abaixo do botão do cabeçalho */
+  left: 0;
+  right: 0;
+  font-size: min(18.6vw, 46svh);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  will-change: transform;
+  pointer-events: none;
+}
+.abertura .marca .letra {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  vertical-align: top;
+}
+.abertura .marca .letra > span {
+  display: inline-block;
+  animation: letra 0.7s var(--ease-saida) calc(0.1s + var(--i) * 0.045s) both;
+}
+@keyframes letra {
+  from {
+    transform: translateY(108%) rotate(8deg);
+  }
+}
+.abertura .roda {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.abertura .roda.pronta {
+  opacity: 1;
+}
+.abertura .plana {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+.abertura .chao {
+  position: absolute;
+  z-index: 21;
+  border-radius: 50%;
+  background: #4d0400;
+  filter: blur(38px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.abertura .farinha {
+  position: absolute;
+  z-index: 41;
+  left: 50%;
+  top: 50%;
+  width: max(120vw, 1200px);
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.abertura .salto {
+  position: absolute;
+  z-index: 45;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+.abertura .legenda {
+  position: absolute;
+  z-index: 50;
+  inset: auto var(--spacing-margem) 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+.abertura .legenda > div {
+  max-width: min(21rem, 22vw);
+}
+.abertura .corte {
+  position: absolute;
+  z-index: 50;
+  inset: auto var(--spacing-margem) 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  opacity: 0;
+  visibility: hidden;
+}
+.abertura .corte h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+}
+.abertura .corte p {
+  max-width: 17rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .abertura {
+    height: 240vh;
+  }
+  .abertura .marca {
+    top: 116px;
+  }
+  .abertura .legenda {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: 22px;
+    gap: 14px;
+  }
+  .abertura .legenda > div {
+    max-width: none;
+  }
+  .abertura .legenda .lado {
+    display: none;
+  }
+  .abertura .corte {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    bottom: 32px;
+  }
+  .abertura .corte h2 {
+    font-size: 10.4vw;
+  }
+  .abertura .corte p {
+    max-width: 24rem;
+    font-size: 1.0625rem;
+  }
+}

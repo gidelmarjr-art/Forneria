@@ -1,0 +1,24 @@
+/* ---------- Ícones 3D ---------- */
+.icone3d {
+  perspective: 700px;
+}
+.icone3d > span {
+  display: block;
+  transition: transform 500ms var(--ease-saida);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.icone3d img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: boia 3.4s ease-in-out infinite alternate;
+  animation-delay: var(--atraso, 0s);
+}
+@keyframes boia {
+  from {
+    transform: translateY(3%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-4%) rotate(3deg);
+  }
+}

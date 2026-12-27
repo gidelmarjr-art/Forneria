@@ -1,0 +1,85 @@
+/* ---------- Cabeçalho: movido por components/estrutura/Topo.tsx ---------- */
+.topo {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  height: 72px;
+  padding-inline: var(--spacing-margem);
+  color: var(--color-farinha);
+  transition:
+    opacity 500ms ease,
+    color 250ms ease,
+    background-color 250ms ease;
+}
+.topo.rubro {
+  background: var(--color-tomate);
+}
+.topo.solido {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+.topo .logo {
+  position: absolute;
+  top: 25px;
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+/* no meio da abertura; o deslocamento até o lugar final é dado pela rolagem */
+.topo .links,
+.topo .menu,
+.topo .viaja {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.topo .links,
+.topo .menu {
+  top: 14px;
+}
+.topo .menu {
+  z-index: 1; /* a lista aberta fica sobre o botão */
+}
+.topo .viaja {
+  top: 70px;
+}
+/* os dois nomes do botão ficam um sobre o outro */
+.topo .viaja .botao {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0;
+}
+.topo .viaja .botao > span {
+  grid-area: 1 / 1;
+  padding-inline: 24px;
+}
+
+@media (max-width: 900px) {
+  .topo .viaja {
+    top: 62px;
+  }
+  .topo .viaja .botao > .curto {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .topo .logo {
+    top: 27px;
+    font-size: 1.125rem;
+  }
+  .topo .viaja .botao > .curto {
+    padding-inline: 14px;
+  }
+}
+
+/* na abertura, o cabeçalho espera a pizza se montar; quem rola antes disso já o encontra */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:has(.abertura):not([data-abertura='pronta']) .topo.solto {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

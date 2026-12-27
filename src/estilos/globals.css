@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+/* alicerce */
+@import './tema.css';
+@import './base.css';
+@import './componentes.css';
+@import './cena.css';
+
+/* seções e peças */
+@import './topo.css';
+@import './abertura.css';
+@import './montagem.css';
+@import './camadas.css';
+@import './forno.css';
+@import './caixa.css';
+@import './icone3d.css';
+@import './duvidas.css';
+@import './cardapio.css';
+
+/* por último, para valer sobre tudo */
+@import './movimento-reduzido.css';

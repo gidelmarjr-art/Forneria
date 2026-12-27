@@ -1,0 +1,37 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+    background: var(--color-carvao);
+  }
+  body {
+    @apply bg-farinha font-corpo text-base text-carvao antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-normal text-balance;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-queijo);
+    color: var(--color-carvao);
+  }
+}

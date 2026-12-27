@@ -1,0 +1,23 @@
+/* ---------- Cardápio ---------- */
+.prato .abre {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-saida);
+}
+.prato .abre > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 380ms;
+}
+.prato[data-aberto] .abre {
+  grid-template-rows: 1fr;
+}
+.prato[data-aberto] .abre > div {
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (min-width: 901px) {
+  .prato .abre {
+    display: none;
+  }
+}

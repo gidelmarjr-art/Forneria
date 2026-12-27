@@ -1,0 +1,39 @@
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-tomate: #c4170c;
+  --color-tomate2: #a30f06;
+  --color-farinha: #f7f4ee;
+  --color-farinha2: #e9e3d8;
+  --color-carvao: #17100c;
+  --color-carvao2: #2a1e17;
+  --color-queijo: #f4b223;
+  --color-manjericao: #1d5a37;
+  /* depois dos favoritos: um papel, uma tinta */
+  --color-papel: #faf9f6;
+  --color-papel2: #f0eee9;
+  --color-tinta: #1b1715;
+  --color-cinza: #5f5851;
+
+  --font-titulo: var(--fonte-titulo), 'Arial Black', Impact, sans-serif;
+  --font-fina: var(--fonte-fina), Didot, 'Bodoni MT', serif;
+  --font-corpo: var(--fonte-corpo), system-ui, sans-serif;
+
+  --text-peq: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.45;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(2.375rem, 1.4rem + 4vw, 5.25rem);
+  --text-h2--line-height: 1;
+
+  --spacing-margem: clamp(16px, 2.6vw, 40px);
+  --spacing-secao: clamp(96px, 11vw, 176px);
+
+  --ease-saida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-meio: cubic-bezier(0.77, 0, 0.175, 1);
+  --breakpoint-md: 56.3125rem; /* 901px: abaixo disso vale a composição de celular */
+}

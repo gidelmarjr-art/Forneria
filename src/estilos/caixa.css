@@ -1,0 +1,22 @@
+/* ---------- Caixa ---------- */
+.caixa {
+  height: 210vh;
+  background: var(--color-papel2);
+  color: var(--color-tinta);
+}
+.caixa .palco {
+  padding-top: 72px; /* o cabeçalho fixo */
+}
+.papelao {
+  background: #b98d5e url('/img/caixa.webp') center / 128% 128%;
+}
+@media (max-width: 900px) {
+  /* sem prender a tela: o texto pode crescer à vontade */
+  .caixa {
+    height: auto;
+  }
+  .caixa .palco {
+    position: relative;
+    height: auto;
+  }
+}

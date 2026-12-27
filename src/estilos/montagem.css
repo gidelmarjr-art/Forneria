@@ -1,0 +1,57 @@
+/* ---------- Montagem na página inicial ---------- */
+.montagem {
+  height: 340vh;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+.montagem .palco {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  max-width: 2000px;
+  margin-inline: auto;
+  padding: 72px var(--spacing-margem) 0; /* o cabeçalho fixo */
+}
+.montagem .passo {
+  transition: color 260ms ease;
+  color: #8b847c;
+}
+.montagem .passo.agora {
+  color: inherit;
+}
+.montagem .passo .detalhe {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-saida);
+}
+.montagem .passo .detalhe > p {
+  overflow: hidden;
+}
+.montagem .passo.agora .detalhe {
+  grid-template-rows: 1fr;
+}
+@media (max-width: 900px) {
+  .montagem {
+    height: 300vh;
+  }
+  .montagem .palco {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 84px 22px;
+  }
+  .montagem .passos {
+    display: grid;
+  }
+  .montagem .passo {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+  .montagem .passo.agora {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,10 @@
+/* ---------- Cenas presas à rolagem ---------- */
+.cena {
+  position: relative;
+}
+.palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
